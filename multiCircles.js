@@ -86,10 +86,10 @@ class Circle {
   }
 
   update() {
-    if (this.x + this.radius > viewWidth || this.x - this.radius < 0) {
+    if (this.x + this.radius >= viewWidth || this.x - this.radius <= 0) {
       this.dx = -this.dx;
     }
-    if (this.y + this.radius > viewHeight || this.y - this.radius < 0) {
+    if (this.y + this.radius >= viewHeight || this.y - this.radius <= 0) {
       this.dy = -this.dy;
     }
 
@@ -101,7 +101,7 @@ class Circle {
 }
 
 const getDistance = (x1, y1, x2, y2) =>
-  Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+  Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2)); // c² = a² + b²
 
 const circleArray = [];
 resizeCanvas();
