@@ -111,6 +111,8 @@ window.addEventListener("resize", resizeCanvas);
 const isMobile = viewWidth < 640;
 const radius = isMobile ? 18 : 30;
 const totalCircles = isMobile ? 25 : 70;
+// Membuat garis memudar otomatis berdasarkan jarak
+const maxDistance = isMobile ? 90 : 140;
 
 for (let i = 0; i < totalCircles; i++) {
   const x = Math.random() * (viewWidth - radius * 2) + radius;
@@ -135,19 +137,25 @@ for (let i = 0; i < totalCircles; i++) {
       const b = circleArray[j];
       const distance = getDistance(a.x, a.y, b.x, b.y);
 
+      // A. Logika saat lingkaran bersentuhan (denyut & menyala)
       if (distance <= a.radius + b.radius) {
         a.isColliding = true;
         b.isColliding = true;
+      }
 
+      // B. Logika garis jaring (muncul lebih awal & memudar halus)
+      if (distance < maxDistance) {
+        const opacity = 1 - distance / maxDistance;
         c.beginPath();
         c.moveTo(a.x, a.y);
         c.lineTo(b.x, b.y);
-        c.strokeStyle = "rgba(255, 255, 255, 0.35)";
+        c.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.5})`; // 0.5 agar tidak terlalu menyilaukan
         c.lineWidth = 1.5;
         c.stroke();
       }
     }
   }
+
 
   // 3. Denyut ukuran halus + update posisi
   for (const circle of circleArray) {
