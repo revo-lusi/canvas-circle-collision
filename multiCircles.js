@@ -119,13 +119,6 @@ for (let i = 0; i < totalCircles; i++) {
   circleArray.push(new Circle(x, y, radius, baseColor));
 }
 
-for (let i = 0; i < totalCircles; i++) {
-  const x = Math.random() * (canvas.width - radius * 2) + radius;
-  const y = Math.random() * (canvas.height - radius * 2) + radius;
-  const baseColor = colors[Math.floor(Math.random() * colors.length)];
-  circleArray.push(new Circle(x, y, radius, baseColor));
-}
-
 (function animate() {
   requestAnimationFrame(animate);
   c.clearRect(0, 0, canvas.width, canvas.height);
